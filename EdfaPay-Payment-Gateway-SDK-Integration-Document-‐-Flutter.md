@@ -6,6 +6,7 @@ and uninterrupted payment flow for merchants across industries.
 
 EdfaPay Flutter SDK was developed and designed with one purpose: to help the Flutter developers
 easily integrate the EdfaPay API Payment Platform for a specific merchant.
+[Wiki](https://github.com/edfapay/edfa-pg-flutter-sdk/wiki/EdfaPay-Payment-Gateway-SDK-Integration-Document-%E2%80%90-Flutter)
 
 ## Changelogs
 [2.0.9 - 03/11/2025](https://pub.dev/packages/edfapg_sdk/versions/2.0.9/changelog#209)
@@ -21,35 +22,35 @@ easily integrate the EdfaPay API Payment Platform for a specific merchant.
 >
 > Add below to the `./android/build.gradle` of your project
 >
-> ```groovy
-> allprojects {
->     repositories {
->         ...
-> 
->         // Add below at the same location 
->         maven {
->             url 'https://jitpack.io'
->         }
->     }
-> }
-> ```
-> ----
->
-> Or add below to the `./android/settings.gradle` of your project
->
-> ```groovy
-> dependencyResolutionManagement {
->     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
->     repositories {
->         ...
-> 
->         // Add below at the same location 
->         maven {
->             url "https://jitpack.io"
->         }
->     }
-> }
-> ```
+> > ```groovy
+> >    allprojects {
+> >        repositories {
+> >            ...
+> >    
+> >            // Add below at the same location 
+> >            maven {
+> >                url 'https://jitpack.io'
+> >            }
+> >        }
+> >    }
+> > ```
+> > ----
+> >
+> > Or add below to the `./android/settings.gradle` of your project
+> >
+> > ```groovy
+> >    dependencyResolutionManagement {
+> >        repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+> >        repositories {
+> >            ...
+> >    
+> >            // Add below at the same location 
+> >            maven {
+> >                url "https://jitpack.io"
+> >            }
+> >        }
+> >    }
+> > ```
 >
 >
 > **Setup iOS**
@@ -63,19 +64,19 @@ easily integrate the EdfaPay API Payment Platform for a specific merchant.
 >
 > In the `dependencies:` section of your `pubspec.yaml`, add the following lines:
 >
-> ```yaml
-> dependencies:
->   intl: ^0.17.0
->   edfapg_sdk: any
->
->
-> # ⚠️ IMPORTANT:
-> # The "edfapay_properties" key must start at the beginning of the line (no indentation).
-> #  - If edfapay_properties not defined in the pubspec.yaml it take the latest version as defined fallback in plugin.
-> edfapay_properties:
->   pg_android: "2.1.2"
->   pg_ios: "2.0.7" ## Coming Soon, currently it will not effect
-> ```
+> > ```yaml
+> >    dependencies:
+> >      intl: ^0.17.0
+> >      edfapg_sdk: any
+> >    
+> >    
+> >    # ⚠️ IMPORTANT:
+> >    # The "edfapay_properties" key must start at the beginning of the line (no indentation).
+> >    #  - If edfapay_properties not defined in the pubspec.yaml it take the latest version as defined fallback in plugin.
+> >    edfapay_properties:
+> >      pg_android: "2.1.2"
+> >      pg_ios: "2.0.7" ## Coming Soon, currently it will not effect
+> > ```
 
 > [!IMPORTANT]
 > ### Configuring the Proguard Rule
@@ -84,23 +85,23 @@ easily integrate the EdfaPay API Payment Platform for a specific merchant.
 >
 > If your project is obfuscated with proguard, please add the rule below to your android project **proguard-rules.pro**
 >
-> ```text
-> -keep class com.edfapg.sdk.** {
->   public protected private *;
-> }
-> ```
+> > ```text
+> >    -keep class com.edfapg.sdk.** {
+> >         public protected private *;
+> >    }
+> > ```
 
 ## Usage
 > [!IMPORTANT]
 > ### Initialize SDK
->
-> ```dart
-> EdfaPgSdk.instance.config(
->   key: MERCHANT_CLIENT_KEY, // Your Secret Merchant Key
->   password: MERCHANT_CLIENT_PASSWORD, // Your Secret Merchant Password
->   enableDebug: true
-> );
-> ```
+> >
+> > ```dart
+> >    EdfaPgSdk.instance.config(
+> >       key: MERCHANT_CLIENT_KEY, // Your Secret Merchant Key
+> >       password: MERCHANT_CLIENT_PASSWORD, // Your Secret Merchant Password
+> >       enableDebug: true
+> >    );
+> > ```
 
 > [!TIP]
 > ### Get Ready for Payment
@@ -158,28 +159,28 @@ easily integrate the EdfaPay API Payment Platform for a specific merchant.
 >
 > > **Payment with Card Details**
 > > ```dart
-> > final card = EdfaPgCard(
-> >     number: "123412341234",
-> >     expireMonth: 7,
-> >     expireYear: 2029,
-> >     cvv: "331"
-> > );
-> >  EdfaPayWithCard(card)
-> >        .setOrder(order)
-> >        .setPayer(payer)
-> >        .setRecurring(true) // Set 'true' for enable recurring else don't call the setRecurring
-> >        .setDesignType(EdfaPayDesignType.one)
-> >        .setLanguage(EdfaPayLanguage.ar)
-> >        .onTransactionSuccess((response){
-> >          print("onTransactionSuccess.response ===> ${response.toString()}");
-> >
-> >    }).onTransactionFailure((response){
-> >      print("onTransactionFailure.response ===> ${response.toString()}");
-> >
-> >    }).onError((error){
-> >      print("onError.response ===> ${error.toString()}");
-> >
-> >    }).initialize(context);
+> >    final card = EdfaPgCard(
+> >        number: "123412341234",
+> >        expireMonth: 7,
+> >        expireYear: 2029,
+> >        cvv: "331"
+> >    );
+> >     EdfaPayWithCard(card)
+> >           .setOrder(order)
+> >           .setPayer(payer)
+> >           .setRecurring(true) // Set 'true' for enable recurring else don't call the setRecurring
+> >           .setDesignType(EdfaPayDesignType.one)
+> >           .setLanguage(EdfaPayLanguage.ar)
+> >           .onTransactionSuccess((response){
+> >             print("onTransactionSuccess.response ===> ${response.toString()}");
+> >  
+> >       }).onTransactionFailure((response){
+> >         print("onTransactionFailure.response ===> ${response.toString()}");
+> >    
+> >       }).onError((error){
+> >         print("onError.response ===> ${error.toString()}");
+> >    
+> >       }).initialize(context);
 > > ```
 >
 > > **Pay With ApplePay - iOS Only**
